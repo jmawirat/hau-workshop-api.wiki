@@ -37,108 +37,106 @@ apt install nodejs
 
 # NETMIKO
 
-from netmiko import ConnectHandler
+`from netmiko import ConnectHandler`
 
-device = {
-    'device_type': 'cisco_ios',
-    'ip':   '54.251.56.40',
-    'username': 'evnoia',
-    'password': 'evnoia'
-}
+`device = {`
+    `'device_type': 'cisco_ios',`
+    `'ip':   '54.251.56.40',`
+    `'username': 'evnoia',`
+    `'password': 'evnoia'`
+`}`
 
-net_connect = ConnectHandler(**device)
-output = net_connect.send_command('show ip int brief')
-print(output)
-net_connect.disconnect()
+`net_connect = ConnectHandler(**device)`
+`output = net_connect.send_command('show ip int brief')`
+`print(output)`
+`net_connect.disconnect()`
 
-config_commands = [ 'vrf lab-1',
-                    'int lo1',
-                    'vrf lab-1' ]
+`config_commands = ['int lo1','ip address 1.1.1.1 255.255.255.0']`
                     
-output = net_connect.send_config_set(config_commands)
-print(output)
+`output = net_connect.send_config_set(config_commands)`
+`print(output)`
 
 #APP 1 Reference
 
-from netmiko import ConnectHandler
-from flask import Flask,jsonify
+`from netmiko import ConnectHandler`
+`from flask import Flask,jsonify`
 
 
-device = {
-    'device_type': 'cisco_ios',
-    'ip':   '54.251.56.40',
-    'username': 'evnoia',
-    'password': 'evnoia'
-}
+`device = {`
+    `'device_type': 'cisco_ios',`
+    `'ip':   '54.251.56.40',`
+    `'username': 'evnoia',`
+    `'password': 'evnoia'`
+`}`
 
 
-app = Flask(__name__)
+`app = Flask(__name__)`
 
-@app.route('/show/<string:command>')
-def index(command):
-    net_connect = ConnectHandler(**device)
-    output = net_connect.send_command(command)
-    net_connect.disconnect()
-    return jsonify({"response":output},200)
+`@app.route('/show/<string:command>')`
+`def index(command):`
+    `net_connect = ConnectHandler(**device)`
+    `output = net_connect.send_command(command)`
+    `net_connect.disconnect()`
+    `return jsonify({"response":output},200)`
 
 
-if __name__ == '__main__':
-    app.run(debug=True,host="0.0.0.0",port=9000)
+`if __name__ == '__main__':`
+    `app.run(debug=True,host="0.0.0.0",port=9000)`
 
 #APP 2 Reference
 
-from netmiko import ConnectHandler
-from flask import Flask,jsonify,request
+`from netmiko import ConnectHandler`
+`from flask import Flask,jsonify,request`
 
 
-device = {
-    'device_type': 'cisco_ios',
-    'ip':   '54.251.56.40',
-    'username': 'evnoia',
-    'password': 'evnoia'
-}
+`device = {`
+    `'device_type': 'cisco_ios',`
+    `'ip':   '54.251.56.40',`
+    `'username': 'evnoia',`
+    `'password': 'evnoia'`
+`}`
 
-app = Flask(__name__)
+`app = Flask(__name__)`
 
-@app.route('/api/v1.0/configure', methods=['POST'])
-def create_task():
-    data = {
-        "interface_id" : request.json["interface_id"],
-        "ipv4_address" : request.json["ipv4_address"],
-        "subnet_mask" : request.json["subnet_mask"]
-    }
-
-    
-    net_connect = ConnectHandler(**device)
+`@app.route('/api/v1.0/configure', methods=['POST'])`
+`def create_task():`
+    `data = {`
+        `"interface_id" : request.json["interface_id"],`
+        `"ipv4_address" : request.json["ipv4_address"],`
+        `"subnet_mask" : request.json["subnet_mask"]`
+    `}`
 
     
-    config_commands = [
-        'interface {interface_id}'.format(**data),
-        'ip address {ipv4_address} {subnet_mask}'.format(**data)
-    ]
+    `net_connect = ConnectHandler(**device)`
+
+    
+    `config_commands = [`
+        `'interface {interface_id}'.format(**data),`
+        `'ip address {ipv4_address} {subnet_mask}'.format(**data)`
+    `]`
                     
-    output = net_connect.send_config_set(config_commands)
-    print(output)
+    `output = net_connect.send_config_set(config_commands)`
+    `print(output)`
     
-    return jsonify({'status': True}), 201
+    `return jsonify({'status': True}), 201`
     
-if __name__ == '__main__':
-    app.run(debug=True,host="0.0.0.0",port=9000)
+`if __name__ == '__main__':`
+    `app.run(debug=True,host="0.0.0.0",port=9000)`
 
 #APP 3 Reference
 
-from flask import Flask,render_template,request
+`from flask import Flask,render_template,request`
 
-app = Flask(__name__)
+`app = Flask(__name__)`
 
-@app.route('/')
-def index():
-    return render_template("index.html")
+`@app.route('/')`
+`def index():`
+    `return render_template("index.html")`
 
-@app.route('/configure',methods=["POST"])
-def configure():
-    context = request.form
-    return render_template("configure.html",context=context)
+`@app.route('/configure',methods=["POST"])`
+`def configure():`
+    `context = request.form`
+    `return render_template("configure.html",context=context)`
 
-if __name__ == '__main__':
-    app.run(debug = True,host="0.0.0.0",port=9000)
+`if __name__ == '__main__':`
+    `app.run(debug = True,host="0.0.0.0",port=9000)`
